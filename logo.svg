@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ezhudhu">
+  <rect width="64" height="64" rx="15" fill="#0b6a75"/>
+  <!-- A feather pen writing a line -->
+  <path d="M54 9C34 9 19 20 18 44C27 45.500 35 43.500 41 39L37 37.500L45.500 34.500C48 31.500 50 28 51.500 24L46.500 23.500L52.800 19C53.600 15.800 54 12.500 54 9Z" fill="#fff"/>
+  <path d="M43 21C33 28 25 36 19.500 44" fill="none" stroke="#0b6a75" stroke-width="2.600" stroke-linecap="round"/>
+  <path d="M19 44.500L12.500 54" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 54H50" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

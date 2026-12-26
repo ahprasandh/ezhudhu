@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ezhudhu எழுது – Tamil typing</title>
+<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">
+<link rel="icon" href="logo.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --page: #eef0f4; --sheet: #fff; --ink: #1b1d26; --soft: #5a5f70; --line: #d3d7e0;
+    --raised: #fff; --accent: #0b6a75; --button: #0b6a75; --focus: #0b6a75; --tint: #dcf0f1; --shadow: 0 10px 30px #1b1d2626;
+    --size: 24px;
+    font-family: system-ui, "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #0c1618; --sheet: #132124; --raised: #1b2d31; --ink: #e4eeee; --soft: #9bb0b3; --line: #29403f;
+      --accent: #58c7c5; --button: #14777f; --focus: #2f6f73; --tint: #21474b; --shadow: 0 12px 32px #0009; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); }
+  main { max-width: 1000px; height: 100vh; height: 100dvh; min-height: 460px; margin: auto;
+         padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { display: flex; align-items: baseline; margin: 0; font-size: 28px; line-height: 1.3; color: var(--accent); white-space: nowrap; }
+  h1 img { align-self: center; margin-right: 10px; }
+  h1 span { margin-left: 8px; font-size: 16px; font-weight: 500; color: var(--soft); }
+
+  button { font: inherit; font-size: 15px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px;
+         background: none; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover { background: var(--tint); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #copy { background: var(--button); color: #fff; font-weight: 600; }
+
+  .sheet { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--sheet);
+         border: 1px solid var(--line); border-radius: 14px; }
+  .sheet:focus-within { border-color: var(--focus); }
+  .editor { position: relative; flex: 1; min-height: 0; }
+  textarea, .mirror { width: 100%; padding: 28px; border: 0; font-family: inherit; font-size: var(--size); line-height: 1.8; }
+  textarea { display: block; height: 100%; border-radius: 14px; background: none; color: inherit;
+         resize: none; outline: 0; caret-color: var(--accent); }
+  textarea::placeholder { color: var(--soft); opacity: 1; }
+  /* Invisible copy of the textarea, used only to measure where the word is. */
+  .mirror { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none;
+         white-space: pre-wrap; overflow-wrap: break-word; }
+
+  #list { position: absolute; z-index: 1; margin: 0; padding: 5px; list-style: none; min-width: 180px;
+         background: var(--raised); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  #list li { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 4px 12px;
+         border-radius: 8px; font-size: 19px; cursor: pointer; }
+  #list li:hover { background: var(--page); }
+  #list li[aria-selected=true] { background: var(--tint); color: var(--accent); font-weight: 600; }
+  #list small { font-size: 13px; font-weight: 400; color: var(--soft); }
+  #list li[lang=en] { font-size: 16px; }
+
+  .bar { display: flex; align-items: center; gap: 4px; padding: 10px; border-top: 1px solid var(--line); }
+  #count { margin: 0 auto 0 12px; font-size: 14px; color: var(--soft); }
+  #copy { min-width: 92px; }
+  #copy:hover { opacity: .9; }
+
+  footer { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; line-height: 1.6; color: var(--soft); }
+  footer span:last-child { margin-left: auto; }
+  kbd { padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--sheet);
+         font: inherit; font-size: 13px; color: var(--ink); }
+  #status { color: var(--accent); }
+  #status:empty { position: absolute; }
+  @media (max-width: 600px) {
+    main { padding: 12px; gap: 12px; }
+    textarea, .mirror { padding: 18px; }
+    .keys { display: none; }
+    footer span:last-child { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 lang="ta"><img src="logo.svg" alt="" width="40" height="40">எழுது<span lang="en">Ezhudhu</span></h1>
+  </header>
+
+  <div class="sheet">
+    <div class="editor">
+      <textarea id="box" lang="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autofocus
+        aria-label="Tamil text" placeholder="Type vanakkam and press space"></textarea>
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+      <ul id="list" role="listbox" aria-label="Suggestions" hidden></ul>
+    </div>
+    <div class="bar">
+      <span id="count">0 words</span>
+      <button id="smaller" aria-label="Smaller text">A−</button>
+      <button id="larger" aria-label="Larger text">A+</button>
+      <button id="clear">Clear</button>
+      <button id="copy">Copy</button>
+    </div>
+  </div>
+
+  <footer>
+    <span class="keys"><kbd>Space</kbd> accept</span>
+    <span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> or <kbd>1</kbd>–<kbd>6</kbd> choose</span>
+    <span class="keys"><kbd>Esc</kbd> keep English</span>
+    <span>Click a word to change it</span>
+    <span id="status" role="status"></span>
+    <span>Typed and pasted words are sent to Google for conversion</span>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const box = $('box'), list = $('list'), mirror = $('mirror'), statusEl = $('status');
+
+let current = null;    // { word, start, options, index, source, clicked } while the list is open
+let kept = -1;         // start position of a word the user pressed Esc on
+let editing = false;   // true while our own code is changing the text
+const cache = new Map();
+const origin = new Map(); // Tamil word -> the English spelling it came from
+const API = 'https://inputtools.google.com/request?itc=ta-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&text=';
+
+/* ---------- 1. English letters -> Tamil suggestions ---------- */
+
+/* Look up words we haven't seen yet. Google takes several at once, separated by commas. */
+async function lookup(words) {
+  const res = await fetch(API + encodeURIComponent(words.join(',')), { signal: AbortSignal.timeout(6000) });
+  const data = await res.json();                // ["SUCCESS", [["vanakkam", ["வணக்கம்", ...]], ...]]
+  if (data[0] !== 'SUCCESS') throw new Error(data[0]);
+  for (const [word, options] of data[1]) if (options.length) cache.set(word, [...new Set([...options, word])]);
+}
+
+const OFFLINE = 'Google is unreachable. Using basic conversion.';
+
+async function suggest(word) {
+  if (!cache.has(word)) {
+    try { await lookup([word]); statusEl.textContent = ''; }
+    catch { statusEl.textContent = OFFLINE; }
+  }
+  return cache.get(word) ?? [offline(word), word];
+}
+
+/* Backup when Google can't be reached: plain letter rules, no dictionary. */
+const VOWELS = { a:['அ',''], aa:['ஆ','ா'], A:['ஆ','ா'], i:['இ','ி'], ee:['ஈ','ீ'], ii:['ஈ','ீ'], I:['ஈ','ீ'],
+  u:['உ','ு'], oo:['ஊ','ூ'], uu:['ஊ','ூ'], U:['ஊ','ூ'], e:['எ','ெ'], ae:['ஏ','ே'], E:['ஏ','ே'], ai:['ஐ','ை'],
+  o:['ஒ','ொ'], oa:['ஓ','ோ'], O:['ஓ','ோ'], au:['ஔ','ௌ'] };
+const CONSONANTS = { k:'க', g:'க', q:'க', ng:'ங்க', nk:'ங்க', c:'ச', ch:'ச', s:'ச', nj:'ஞ்ச', gn:'ஞ', j:'ஜ',
+  sh:'ஷ', t:'ட', d:'ட', nt:'ண்ட', nd:'ண்ட', N:'ண', th:'த', dh:'த', nth:'ந்த', ndh:'ந்த', n:'ன', p:'ப', b:'ப',
+  f:'ஃப', m:'ம', y:'ய', r:'ர', R:'ற', l:'ல', L:'ள', z:'ழ', zh:'ழ', v:'வ', w:'வ', h:'ஹ', x:'க்ஸ' };
+const TOKENS = new RegExp(
+  [...Object.keys(VOWELS), ...Object.keys(CONSONANTS)].sort((a, b) => b.length - a.length).join('|') + '|.', 'g');
+
+function offline(word) {
+  let out = '', open = false;                   // open = last consonant still needs a vowel
+  for (let t of word.match(TOKENS)) {
+    if (!VOWELS[t] && !CONSONANTS[t]) t = t.toLowerCase();
+    if (VOWELS[t]) { out += VOWELS[t][open ? 1 : 0]; open = false; continue; }
+    if (open) out += '்';
+    out += t === 'n' && !out ? 'ந' : CONSONANTS[t];
+    open = true;
+  }
+  return open ? out + '்' : out;
+}
+
+/* ---------- 2. Watch what is typed ---------- */
+
+box.addEventListener('input', async e => {
+  if (editing) return;
+  if ((e.inputType || '').startsWith('history')) return close();
+  if (e.inputType === 'insertFromPaste') {
+    close();
+    return convertPasted(pasteStart, box.selectionStart);
+  }
+
+  const before = box.value.slice(0, box.selectionStart);
+
+  // A space, new line or punctuation mark just ended a word: convert it.
+  const ended = /^insert(Text|LineBreak|Paragraph)/.test(e.inputType) && before.match(/([a-z]+)[^a-z]$/i);
+  if (ended) {
+    const word = ended[1], start = ended.index;
+    const picked = current?.word === word && current.start === start ? current.options[current.index] : null;
+    const skip = kept === start;
+    close();
+    kept = -1;
+    if (!skip) replace(word, start, picked ?? (await suggest(word))[0]);
+    return;
+  }
+
+  // Still inside a word: show suggestions for it.
+  const typing = before.match(/[a-z]+$/i);
+  if (!typing) { kept = -1; return close(); }
+  const word = typing[0], start = typing.index;
+  if (kept === start) return;
+  const options = await suggest(word);
+  // Ignore the reply if the user has typed on since we asked.
+  const now = box.value.slice(0, box.selectionStart).match(/[a-z]+$/i);
+  // Its position may have shifted if an earlier word was converted meanwhile.
+  if (now?.[0] === word && kept !== now.index) {
+    current = { word, start: now.index, options, index: 0, source: word };
+    draw();
+  }
+});
+
+/* Remember where a paste begins, so we know which text arrived with it. */
+let pasteStart = 0;
+box.addEventListener('paste', () => pasteStart = box.selectionStart);
+
+/* Convert every English word in pasted text, leaving links and email addresses alone. */
+const PASTED = /(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+|[a-z]+/gi;
+const isWord = text => /^[a-z]+$/i.test(text);
+
+async function convertPasted(from, to) {
+  const pasted = box.value.slice(from, to);
+  const words = [...new Set(pasted.match(PASTED)?.filter(isWord))];
+  if (!words.length) return;
+
+  statusEl.textContent = 'Converting pasted text…';
+  const unknown = words.filter(w => !cache.has(w));
+  let failed = false;
+  for (let i = 0; i < unknown.length && !failed; i += 40) {
+    try { await lookup(unknown.slice(i, i + 40)); } catch { failed = true; }
+  }
+  const text = pasted.replace(PASTED, w => {
+    if (!isWord(w)) return w;
+    const converted = cache.get(w)?.[0] ?? offline(w);
+    origin.set(converted, w);
+    return converted;
+  });
+
+  // The text may have moved if the user kept typing, so find the nearest copy of it.
+  let at = -1;
+  for (let i = box.value.indexOf(pasted); i >= 0; i = box.value.indexOf(pasted, i + 1)) {
+    if (at < 0 || Math.abs(i - from) < Math.abs(at - from)) at = i;
+  }
+  if (at < 0) return statusEl.textContent = 'Pasted text was edited before it could be converted.';
+  swap(at, at + pasted.length, text);
+  statusEl.textContent = failed ? OFFLINE : '';
+}
+
+/* Swap a word for another without moving the user's cursor or losing undo. */
+function replace(word, start, text, source = word) {
+  const letters = isWord(word) ? 'a-z' : '\\u0B80-\\u0BFF';
+  // Earlier words may have changed length while we waited, so find the nearest match.
+  const hits = [...box.value.matchAll(new RegExp(`(?<![${letters}])${word}(?![${letters}])`, 'gi'))]
+    .filter(m => m[0] === word).map(m => m.index);
+  if (!hits.length || text === word) return;
+  const at = hits.reduce((a, b) => Math.abs(b - start) < Math.abs(a - start) ? b : a);
+  origin.set(text, source);
+  swap(at, at + word.length, text);
+}
+
+function swap(at, end, text) {
+  const caret = box.selectionStart, scroll = box.scrollTop;
+  editing = true;
+  box.setSelectionRange(at, end);
+  if (!document.execCommand('insertText', false, text)) box.setRangeText(text, at, end, 'end');
+  const moved = caret >= end ? caret + text.length - (end - at) : caret <= at ? caret : at + text.length;
+  box.setSelectionRange(moved, moved);
+  if (caret < at) box.scrollTop = scroll;
+  editing = false;
+
+  // Anything we remember about a later word has to move along with it.
+  const shift = text.length - (end - at);
+  if (kept >= end) kept += shift;
+  if (current?.start >= end) { current.start += shift; draw(); }
+}
+
+/* Clicking a word shows its alternatives. */
+box.addEventListener('click', async () => {
+  const caret = box.selectionStart, value = box.value;
+  if (caret !== box.selectionEnd) return;       // the user is selecting text
+  const hit = [...value.matchAll(/[\u0B80-\u0BFF]+|[a-z]+/gi)]
+    .find(m => m.index <= caret && caret <= m.index + m[0].length);
+  if (!hit) return;
+  const word = hit[0], source = isWord(word) ? word : origin.get(word);
+  if (!source) return;                          // Tamil that was not converted here
+
+  let options = await suggest(source);
+  if (box.value !== value || box.selectionStart !== caret || box.selectionEnd !== caret) return;
+  if (!options.includes(word)) options = [word, ...options];
+  current = { word, start: hit.index, options, index: options.indexOf(word), source, clicked: true };
+  draw();
+});
+
+/* ---------- 3. The suggestion list ---------- */
+
+function draw() {
+  list.replaceChildren(...current.options.map((text, i) => {
+    const li = document.createElement('li'), n = document.createElement('small');
+    n.textContent = i + 1;
+    if (!current.clicked) li.append(n);
+    li.append(text);
+    li.lang = isWord(text) ? 'en' : 'ta';
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', i === current.index);
+    li.onmousedown = e => { e.preventDefault(); choose(i); };
+    return li;
+  }));
+  list.hidden = false;
+
+  const mark = document.createElement('span');
+  mark.textContent = current.word;
+  mirror.style.width = box.clientWidth + 'px';
+  mirror.replaceChildren(box.value.slice(0, current.start), mark);
+  // Open below the word, or above it when there is no room below.
+  const top = mark.offsetTop - box.scrollTop, below = top + mark.offsetHeight + 4;
+  const fits = below + list.offsetHeight <= box.clientHeight || top < list.offsetHeight;
+  list.style.top = (fits ? below : top - list.offsetHeight - 4) + 'px';
+  list.style.left = Math.min(mark.offsetLeft, box.clientWidth - list.offsetWidth - 8) + 'px';
+}
+
+function close() { current = null; list.hidden = true; }
+
+function choose(i) {
+  const { word, start, options, source } = current;
+  close();
+  if (options[i] !== word) replace(word, start, options[i], source);
+  if (isWord(options[i])) kept = start;         // the user picked the English spelling
+}
+
+box.addEventListener('keydown', e => {
+  if (!current || e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+  const count = current.options.length;
+  // After a click the user may just want to type here, so numbers and Enter stay normal
+  // until they move through the list.
+  const typing = current.clicked && (e.key !== 'Enter' || current.options[current.index] === current.word);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    current.index = (current.index + (e.key === 'ArrowDown' ? 1 : count - 1)) % count;
+    draw();
+  } else if (e.key === 'Enter' && !typing) choose(current.index);
+  else if (!typing && e.key >= '1' && e.key <= String(count)) choose(+e.key - 1);
+  else if (e.key === 'Escape') { if (isWord(current.word)) kept = current.start; close(); }
+  else {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') close();
+    return;
+  }
+  e.preventDefault();
+});
+box.addEventListener('blur', close);
+box.addEventListener('mousedown', close);
+box.addEventListener('scroll', () => { if (current) draw(); });
+
+/* ---------- 4. Buttons ---------- */
+
+let size = 24;
+function resize(by) {
+  size = Math.min(48, Math.max(16, size + by));
+  document.documentElement.style.setProperty('--size', size + 'px');
+}
+$('smaller').onclick = () => resize(-4);
+$('larger').onclick = () => resize(4);
+
+$('clear').onclick = () => {                    // done as an edit, so undo brings the text back
+  box.focus();
+  box.select();
+  document.execCommand('delete');
+};
+
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(box.value); }
+  catch { box.select(); document.execCommand('copy'); }
+  $('copy').textContent = 'Copied';
+  setTimeout(() => $('copy').textContent = 'Copy', 1500);
+};
+
+function count() {
+  const n = box.value.split(/\s+/).filter(Boolean).length;
+  $('count').textContent = n + (n === 1 ? ' word' : ' words');
+}
+box.addEventListener('input', count);
+count();
+</script>
+</body>
+</html>
