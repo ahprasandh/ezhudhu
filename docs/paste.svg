@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans Tamil', 'Tamil Sangam MN', 'Nirmala UI', sans-serif">
+<title>Pasted text is converted at once, and links are left alone</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0b6a75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="900" height="248" rx="20" fill="#eef0f4"/>
+<rect x="28" y="36" width="372" height="176" rx="14" fill="#fff" stroke="#d3d7e0" stroke-width="1.5"/>
+<rect x="500" y="36" width="372" height="176" rx="14" fill="#fff" stroke="#0b6a75" stroke-width="1.5"/>
+<text x="52" y="70" font-size="15" fill="#5a5f70" font-weight="600" text-anchor="start">You paste</text>
+<text x="524" y="70" font-size="15" fill="#5a5f70" font-weight="600" text-anchor="start">You get</text>
+<text x="52" y="110" font-size="21" fill="#1b1d26" font-weight="400" text-anchor="start">vanakkam nanba,</text>
+<text x="524" y="110" font-size="21" fill="#0b6a75" font-weight="600" text-anchor="start">வணக்கம் நண்பா,</text>
+<text x="52" y="146" font-size="21" fill="#1b1d26" font-weight="400" text-anchor="start">eppadi irukkinga?</text>
+<text x="524" y="146" font-size="21" fill="#0b6a75" font-weight="600" text-anchor="start">எப்படி இருக்கீங்க?</text>
+<text x="52" y="186" font-size="18" fill="#5a5f70" font-weight="400" text-anchor="start">https://example.com</text>
+<text x="524" y="186" font-size="18" fill="#5a5f70" font-weight="400" text-anchor="start">https://example.com</text>
+<path d="M416 124H482" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+</svg>

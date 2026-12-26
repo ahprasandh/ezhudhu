@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 348" role="img" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans Tamil', 'Tamil Sangam MN', 'Nirmala UI', sans-serif">
+<title>How it works: you type, Google suggests, you choose, the text is swapped</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0b6a75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="900" height="348" rx="20" fill="#eef0f4"/>
+<rect x="28" y="36" width="196" height="168" rx="14" fill="#fff" stroke="#d3d7e0" stroke-width="1.5"/>
+<text x="126" y="70" font-size="17" fill="#5a5f70" font-weight="600" text-anchor="middle">You type</text>
+<rect x="244" y="36" width="196" height="168" rx="14" fill="#fff" stroke="#d3d7e0" stroke-width="1.5"/>
+<text x="342" y="70" font-size="17" fill="#5a5f70" font-weight="600" text-anchor="middle">Google suggests</text>
+<rect x="460" y="36" width="196" height="168" rx="14" fill="#fff" stroke="#d3d7e0" stroke-width="1.5"/>
+<text x="558" y="70" font-size="17" fill="#5a5f70" font-weight="600" text-anchor="middle">You choose</text>
+<rect x="676" y="36" width="196" height="168" rx="14" fill="#fff" stroke="#d3d7e0" stroke-width="1.5"/>
+<text x="774" y="70" font-size="17" fill="#5a5f70" font-weight="600" text-anchor="middle">Text is swapped</text>
+<text x="126" y="134" font-size="26" fill="#1b1d26" font-weight="500" text-anchor="middle">vanakkam</text>
+<text x="126" y="176" font-size="14" fill="#5a5f70" font-weight="400" text-anchor="middle">in English letters</text>
+<text x="342" y="116" font-size="21" fill="#1b1d26" font-weight="400" text-anchor="middle">வணக்கம்</text>
+<text x="342" y="146" font-size="21" fill="#5a5f70" font-weight="400" text-anchor="middle">வன்னம்</text>
+<text x="342" y="176" font-size="21" fill="#5a5f70" font-weight="400" text-anchor="middle">வணக்கமே</text>
+<rect x="480" y="92" width="156" height="42" rx="9" fill="#dcf0f1"/>
+<text x="558" y="120" font-size="21" fill="#0b6a75" font-weight="600" text-anchor="middle">வணக்கம்</text>
+<rect x="518" y="152" width="80" height="30" rx="7" fill="#fff" stroke="#b9bfcc" stroke-width="1.5"/>
+<text x="558" y="172" font-size="14" fill="#1b1d26" font-weight="500" text-anchor="middle">Space</text>
+<text x="774" y="134" font-size="28" fill="#0b6a75" font-weight="700" text-anchor="middle">வணக்கம்</text>
+<text x="774" y="176" font-size="14" fill="#5a5f70" font-weight="400" text-anchor="middle">undo still works</text>
+<path d="M226 120H241" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M442 120H457" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M658 120H673" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="244" y="248" width="412" height="72" rx="14" fill="none" stroke="#0b6a75" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="450" y="279" font-size="16" fill="#1b1d26" font-weight="600" text-anchor="middle">If Google can't be reached</text>
+<text x="450" y="303" font-size="14" fill="#5a5f70" font-weight="400" text-anchor="middle">simple letter rules inside the page take over</text>
+<path d="M126 206V284H240" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)" stroke-dasharray="6 6"/>
+<path d="M658 284H774V208" fill="none" stroke="#0b6a75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)" stroke-dasharray="6 6"/>
+</svg>
